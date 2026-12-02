@@ -325,6 +325,10 @@ companyenrich batch results 0b9f6f0e-2a53-4a43-9c69-1f2f7b8a1c11 --format jsonl
 
 [`GET /v2/batches/{id}/results`](/api-reference/v2/get-batches-id-results) returns the raw outcome of every request in the batch as NDJSON: its `index`, `state`, `statusCode`, response `body`, any `error`, and the `credits` it cost. Use it to see exactly what was charged or why a request failed. The SDKs expose it as `rawResults` or `raw_results` on `batches`, and the CLI as `companyenrich batch results <id> --raw`.
 
+<Note>
+  Downloaded results are covered by the [data license](/docs/data-license). When your plan ends, you delete them within 30 days.
+</Note>
+
 ## List your jobs
 
 [`GET /v2/batches`](/api-reference/v2/get-batches) returns your batches, newest first, with the same status and progress as a single batch. It returns 20 per page by default and at most 100.

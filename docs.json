@@ -53,7 +53,8 @@
             "pages": [
               "docs/credits",
               "docs/rate-limit",
-              "docs/bulk-jobs-and-exports"
+              "docs/bulk-jobs-and-exports",
+              "docs/data-license"
             ]
           },
           {
