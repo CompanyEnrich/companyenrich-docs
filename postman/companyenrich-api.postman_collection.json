@@ -1,0 +1,1355 @@
+{
+  "info": {
+    "name": "CompanyEnrich API",
+    "description": "Company and people data for enrichment, search, and lead generation. This collection has every endpoint of the CompanyEnrich API v2, each with an example request you can send.\n\n## Get started\n\n1. Fork this collection into your own workspace.\n2. Create an API token at [app.companyenrich.com/access-keys](https://app.companyenrich.com/access-keys).\n3. Open the collection's **Variables** tab and set `apiToken` to your token. Every request sends it as a bearer token.\n4. Send **User > Get current user information**. It is free and returns your credit balance.\n\n## Credits\n\nRequests in this collection are real API calls, and most of them consume credits. Each request's description states what it costs. Count, preview, and geo requests do not consume credits. Optional parameters that add to the cost, such as `expand`, are switched off until you enable them.\n\n## Variables\n\n| Variable | Value |\n| --- | --- |\n| `baseUrl` | `https://api.companyenrich.com` |\n| `apiToken` | Your API token |\n| `companyId` | A company `id` from an enrichment or search response |\n| `personId` | A person `id` from a people search response |\n| `batchId` | The `id` of a bulk enrichment or search export |\n\nThe default IDs are placeholders. Replace them with IDs from your own responses.\n\n## Documentation\n\n- [Quickstart](https://docs.companyenrich.com/quickstart)\n- [API reference](https://docs.companyenrich.com/api-reference/v2/overview)\n- [OpenAPI specification](https://api.companyenrich.com/openapi/v2.json)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.companyenrich.com",
+      "description": "The API base URL."
+    },
+    {
+      "key": "apiToken",
+      "value": "",
+      "description": "Your API token, from https://app.companyenrich.com/access-keys."
+    },
+    {
+      "key": "companyId",
+      "value": "3f2b8c1e-6a4d-4f7a-9b21-0c5d8e7f1a23",
+      "description": "A company `id` from an enrichment or search response. The default is a placeholder."
+    },
+    {
+      "key": "personId",
+      "value": "9000000000001",
+      "description": "A person `id` from a people search response. The default is a placeholder."
+    },
+    {
+      "key": "batchId",
+      "value": "0b9f6f0e-2a53-4a43-9c69-1f2f7b8a1c11",
+      "description": "The `id` of a bulk enrichment or search export. The default is a placeholder."
+    }
+  ],
+  "item": [
+    {
+      "name": "Company / Enrichment",
+      "description": "Enrich company data by domain, properties, or in batch. Get company details by ID.",
+      "item": [
+        {
+          "name": "Get a company by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/:companyId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                ":companyId"
+              ],
+              "query": [
+                {
+                  "key": "expand",
+                  "value": "workforce",
+                  "description": "Additional company data to include. Each requested expansion is charged per returned company, on top of the base cost:\n\n- `financial`: 1 credit\n- `keywords`: 1 credit\n- `naicsCodes`: 1 credit\n- `technologies`: 1 credit\n- `workforce`: 1 credit. Includes the latest 12 months of history; each earlier 12-month page from `GET /v2/companies/workforce` costs another 1 credit.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "companyId",
+                  "value": "{{companyId}}",
+                  "description": "The CompanyEnrich ID of the company to retrieve"
+                }
+              ]
+            },
+            "description": "**Cost:** 1 credit per company returned, plus requested paid expansions.\n\nEach requested expansion (`financial`, `keywords`, `naicsCodes`, `technologies`, or `workforce`) adds 1 credit per returned company. `workforce` includes the latest 12 months of history. Use its `nextCursor` with `GET /v2/companies/workforce` to retrieve each preceding 12-month page for another 1 credit. Repeating an expansion does not multiply its cost.\n\nRetrieves stored company data using its CompanyEnrich ID. You can obtain this ID from enrichment or search results.\n\nReturns `404` without charging credits when the company cannot be found.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-companies-companyid)"
+          },
+          "response": []
+        },
+        {
+          "name": "Enrich a company by domain",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/enrich?domain=stripe.com",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "enrich"
+              ],
+              "query": [
+                {
+                  "key": "domain",
+                  "value": "stripe.com",
+                  "description": "The company domain to enrich"
+                },
+                {
+                  "key": "expand",
+                  "value": "technologies",
+                  "description": "Additional company data to include. Each requested expansion is charged per returned company, on top of the base cost:\n\n- `financial`: 1 credit\n- `keywords`: 1 credit\n- `naicsCodes`: 1 credit\n- `technologies`: 1 credit\n- `workforce`: 1 credit. Includes the latest 12 months of history; each earlier 12-month page from `GET /v2/companies/workforce` costs another 1 credit.",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "workforce",
+                  "description": "Additional company data to include. Each requested expansion is charged per returned company, on top of the base cost:\n\n- `financial`: 1 credit\n- `keywords`: 1 credit\n- `naicsCodes`: 1 credit\n- `technologies`: 1 credit\n- `workforce`: 1 credit. Includes the latest 12 months of history; each earlier 12-month page from `GET /v2/companies/workforce` costs another 1 credit.",
+                  "disabled": true
+                },
+                {
+                  "key": "waitForEnrichment",
+                  "value": "false",
+                  "description": "Whether to wait for on-demand enrichment when the company is not stored yet. When false, a miss schedules background enrichment when eligible.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "**Cost:** 1 credit per successful enrichment, plus requested paid expansions.\n\nEach requested expansion (`financial`, `keywords`, `naicsCodes`, `technologies`, or `workforce`) adds 1 credit per returned company. `workforce` includes the latest 12 months of history. Use its `nextCursor` with `GET /v2/companies/workforce` to retrieve each preceding 12-month page for another 1 credit. Repeating an expansion does not multiply its cost.\n\nEnriches a company using its domain name. Domain lookup is the preferred enrichment method.\n\nSet `waitForEnrichment` to `false` to return stored company data immediately. When the company is not stored yet, the endpoint returns `404` without charging credits and schedules enrichment in the background when eligible.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-companies-enrich)"
+          },
+          "response": []
+        },
+        {
+          "name": "Enrich a company by properties",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Stripe\",\n  \"linkedinUrl\": \"https://www.linkedin.com/company/stripe\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/enrich",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "enrich"
+              ]
+            },
+            "description": "**Cost:** 1 credit when a company is returned or when the properties cannot resolve a company domain. Paid expansions are charged only when returned.\n\nEach requested expansion (`financial`, `keywords`, `naicsCodes`, `technologies`, or `workforce`) adds 1 credit per returned company. `workforce` includes the latest 12 months of history. Use its `nextCursor` with `GET /v2/companies/workforce` to retrieve each preceding 12-month page for another 1 credit. Repeating an expansion does not multiply its cost.\n\nResolves and enriches a company using one or more identifying properties. When several properties are provided, all of them must match. If several companies match, the highest-ranked company is used.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-companies-enrich)"
+          },
+          "response": []
+        },
+        {
+          "name": "Enrich companies by domain in batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domains\": [\n    \"stripe.com\",\n    \"adyen.com\",\n    \"notion.com\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/enrich/batch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "enrich",
+                "batch"
+              ]
+            },
+            "description": "**Cost:** 1 credit per unique company returned, plus requested paid expansions.\n\nEach requested expansion (`financial`, `keywords`, `naicsCodes`, `technologies`, or `workforce`) adds 1 credit per returned company. `workforce` includes the latest 12 months of history. Use its `nextCursor` with `GET /v2/companies/workforce` to retrieve each preceding 12-month page for another 1 credit. Repeating an expansion does not multiply its cost.\n\nEnriches up to 50 companies by domain in a single request. `items` contains one result per requested domain, in request order. Each result has a `status` of `found`, `not-found`, `invalid-domain`, or `pending`; only `found` results include `company` and consume credits.\n\nDuplicate domains are enriched once and share the same result. Domains that resolve to the same company are charged once.\n\nSet `waitForEnrichment` to `false` to return stored companies immediately. Companies that are not stored yet get the `pending` status and are scheduled for background enrichment when eligible.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-companies-enrich-batch)"
+          },
+          "response": []
+        },
+        {
+          "name": "Autocomplete companies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/autocomplete?query=strip",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "autocomplete"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "strip",
+                  "description": "The domain prefix or URL to look up. At most 100 characters; surrounding whitespace is ignored."
+                }
+              ]
+            },
+            "description": "Returns up to 10 companies whose domain matches the query in `items`: an exact domain match first, then domains that start with the query, then other matches, each ordered by company rank. A leading `www.` is ignored. A URL query is reduced to its host name. An empty query returns an empty list. No credits are deducted.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-companies-autocomplete)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get company workforce insights",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/workforce?domain=stripe.com",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "workforce"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "{{companyId}}",
+                  "description": "The CompanyEnrich company ID. Provide exactly one of id or domain.",
+                  "disabled": true
+                },
+                {
+                  "key": "domain",
+                  "value": "stripe.com",
+                  "description": "The company domain. Provide exactly one of id or domain."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The nextCursor from a previous workforce response or company expansion. Omit for the latest 12 months.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "**Cost:** 1 credit per successful page, including each earlier year of history.\n\nProvide exactly one lookup parameter: `id` or `domain`. Returns current observed employee count, employee range, and department headcounts, together with the latest 12 months of workforce history.\n\nPass `nextCursor` from this endpoint or a company's `workforce` expansion with the same company to retrieve the preceding 12-month page. Cursors expire 30 minutes after the first page.\n\nInvalid cursors and missing companies or historical pages do not consume credits.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-companies-workforce)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Company / Bulk Enrichment",
+      "description": "Create and manage asynchronous bulk enrichment jobs for large domain lists.",
+      "item": [
+        {
+          "name": "Enrich company domains asynchronously",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domains\": [\n    \"stripe.com\",\n    \"adyen.com\",\n    \"notion.com\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/enrich/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "enrich",
+                "bulk"
+              ]
+            },
+            "description": "Creates one API request per input domain, preserving input order and duplicates. Requires an API key. Requests use the ordinary V2 enrichment price and requested expansions; completed results become downloadable after their charges settle. Returns `402` unless the available balance covers every domain at that price; credits are not reserved. The request body must be UTF-8 JSON of at most 10 MiB.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-companies-enrich-bulk)"
+          },
+          "response": []
+        },
+        {
+          "name": "Download company enrichment results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/enrich/bulk/:id/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "enrich",
+                "bulk",
+                ":id",
+                "results"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "ndjson",
+                  "description": "Download format: json, ndjson, or csv. Defaults to json.",
+                  "disabled": true
+                },
+                {
+                  "key": "sig",
+                  "value": "",
+                  "description": "The signature from a download URL in a status response. Not needed with the batch owner's credentials.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{batchId}}"
+                }
+              ]
+            },
+            "description": "Streams one record per eligible input domain, in input order, including errors. Choose the format with `format`. JSON returns one document whose `results` array holds the records; NDJSON returns one record per line. Each record has the input index and domain, the HTTP status, the request state, a success flag, and either the V2 company in `company` or the error in `error`. CSV has one row per record with the columns `index`, `input_domain`, `status_code`, `request_state`, `success` and `error`, followed by the company columns. Each download captures a fixed snapshot; later downloads can include newly settled results. Requires the batch owner's credentials, or the signature from `resultsUrl` in a status response.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-companies-enrich-bulk-id-results)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Company / Search",
+      "description": "Search companies by filters with pagination and cursor scrolling.",
+      "item": [
+        {
+          "name": "Search companies",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"filter\": {\n    \"country\": \"US\",\n    \"categories\": \"saas\",\n    \"employees\": [\n      \"51-200\",\n      \"201-500\"\n    ]\n  },\n  \"pageSize\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "search"
+              ]
+            },
+            "description": "Search companies using filters, a natural-language query, or lookalike seed domains.\n\nStandard search costs 1 credit per returned company, semantic search costs 2, and lookalike search costs 5, plus requested paid expansions. Empty results cost one result's base price.\n\nEach requested expansion (`financial`, `keywords`, `naicsCodes`, `technologies`, or `workforce`) adds 1 credit per returned company. `workforce` includes the latest 12 months of history. Use its `nextCursor` with `GET /v2/companies/workforce` to retrieve each preceding 12-month page for another 1 credit. Repeating an expansion does not multiply its cost.\n\nThe request can contain standard filters, a semantic query, or lookalike seed companies. Filters can be combined with either search mode, but semantic and lookalike searches cannot be combined.\n\nSemantic queries infer company attributes by default. For example, `saas companies in Turkey` filters companies in Turkey and ranks companies categorized as SaaS higher. Inferred location, employee, founded year, and funding values filter results. Inferred company names, categories, and revenue rank matching companies higher without excluding others; a company the query names, such as `Monzo` in `Monzo digital bank`, ranks first. Request filters that include values take precedence over inferred values of the same kind; request exclusions apply together with inferred values. The response `interpretation` reports what was inferred. Set `semantic.autoFilter` to `false` to disable inference.\n\nSend an empty object (`{}`) to search without filters.\n\nResults use cursor pagination. Omit `cursor` for the first page and pass a cursor returned by the previous response to continue. Numbered pagination is not supported.\n\nKeep the same query when continuing a search. Cursors expire 24 hours after the first page. Lookalike searches reorder the first 150 matches; subsequent matches retain their original order. Preserve the returned order rather than sorting all results by score.\n\nA value filter supports these input forms:\n\n- match one value: `\"TR\"`\n- match several values using the field's default rule: `[\"TR\", \"US\"]`\n- configure advanced matching rules: `{ \"in\": [\"TR\"], \"notIn\": [\"US\"] }`\n\nA single value or array matches any provided value for scalar fields, NAICS codes, and funding rounds. For keywords, technologies, categories, and required features, every provided value must match. The object form can select another supported matching rule explicitly.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-companies-search)"
+          },
+          "response": []
+        },
+        {
+          "name": "Search companies with a natural-language query",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"semantic\": {\n    \"query\": \"AI tools for hospitals\"\n  },\n  \"pageSize\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "search"
+              ]
+            },
+            "description": "Search companies using filters, a natural-language query, or lookalike seed domains.\n\nStandard search costs 1 credit per returned company, semantic search costs 2, and lookalike search costs 5, plus requested paid expansions. Empty results cost one result's base price.\n\nEach requested expansion (`financial`, `keywords`, `naicsCodes`, `technologies`, or `workforce`) adds 1 credit per returned company. `workforce` includes the latest 12 months of history. Use its `nextCursor` with `GET /v2/companies/workforce` to retrieve each preceding 12-month page for another 1 credit. Repeating an expansion does not multiply its cost.\n\nThe request can contain standard filters, a semantic query, or lookalike seed companies. Filters can be combined with either search mode, but semantic and lookalike searches cannot be combined.\n\nSemantic queries infer company attributes by default. For example, `saas companies in Turkey` filters companies in Turkey and ranks companies categorized as SaaS higher. Inferred location, employee, founded year, and funding values filter results. Inferred company names, categories, and revenue rank matching companies higher without excluding others; a company the query names, such as `Monzo` in `Monzo digital bank`, ranks first. Request filters that include values take precedence over inferred values of the same kind; request exclusions apply together with inferred values. The response `interpretation` reports what was inferred. Set `semantic.autoFilter` to `false` to disable inference.\n\nSend an empty object (`{}`) to search without filters.\n\nResults use cursor pagination. Omit `cursor` for the first page and pass a cursor returned by the previous response to continue. Numbered pagination is not supported.\n\nKeep the same query when continuing a search. Cursors expire 24 hours after the first page. Lookalike searches reorder the first 150 matches; subsequent matches retain their original order. Preserve the returned order rather than sorting all results by score.\n\nA value filter supports these input forms:\n\n- match one value: `\"TR\"`\n- match several values using the field's default rule: `[\"TR\", \"US\"]`\n- configure advanced matching rules: `{ \"in\": [\"TR\"], \"notIn\": [\"US\"] }`\n\nA single value or array matches any provided value for scalar fields, NAICS codes, and funding rounds. For keywords, technologies, categories, and required features, every provided value must match. The object form can select another supported matching rule explicitly.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-companies-search)"
+          },
+          "response": []
+        },
+        {
+          "name": "Find similar companies",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lookalike\": {\n    \"domains\": [\n      \"stripe.com\"\n    ]\n  },\n  \"pageSize\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "search"
+              ]
+            },
+            "description": "Search companies using filters, a natural-language query, or lookalike seed domains.\n\nStandard search costs 1 credit per returned company, semantic search costs 2, and lookalike search costs 5, plus requested paid expansions. Empty results cost one result's base price.\n\nEach requested expansion (`financial`, `keywords`, `naicsCodes`, `technologies`, or `workforce`) adds 1 credit per returned company. `workforce` includes the latest 12 months of history. Use its `nextCursor` with `GET /v2/companies/workforce` to retrieve each preceding 12-month page for another 1 credit. Repeating an expansion does not multiply its cost.\n\nThe request can contain standard filters, a semantic query, or lookalike seed companies. Filters can be combined with either search mode, but semantic and lookalike searches cannot be combined.\n\nSemantic queries infer company attributes by default. For example, `saas companies in Turkey` filters companies in Turkey and ranks companies categorized as SaaS higher. Inferred location, employee, founded year, and funding values filter results. Inferred company names, categories, and revenue rank matching companies higher without excluding others; a company the query names, such as `Monzo` in `Monzo digital bank`, ranks first. Request filters that include values take precedence over inferred values of the same kind; request exclusions apply together with inferred values. The response `interpretation` reports what was inferred. Set `semantic.autoFilter` to `false` to disable inference.\n\nSend an empty object (`{}`) to search without filters.\n\nResults use cursor pagination. Omit `cursor` for the first page and pass a cursor returned by the previous response to continue. Numbered pagination is not supported.\n\nKeep the same query when continuing a search. Cursors expire 24 hours after the first page. Lookalike searches reorder the first 150 matches; subsequent matches retain their original order. Preserve the returned order rather than sorting all results by score.\n\nA value filter supports these input forms:\n\n- match one value: `\"TR\"`\n- match several values using the field's default rule: `[\"TR\", \"US\"]`\n- configure advanced matching rules: `{ \"in\": [\"TR\"], \"notIn\": [\"US\"] }`\n\nA single value or array matches any provided value for scalar fields, NAICS codes, and funding rounds. For keywords, technologies, categories, and required features, every provided value must match. The object form can select another supported matching rule explicitly.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-companies-search)"
+          },
+          "response": []
+        },
+        {
+          "name": "Count matching companies",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"filter\": {\n    \"country\": \"US\",\n    \"categories\": \"saas\",\n    \"employees\": [\n      \"51-200\",\n      \"201-500\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/search/count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "search",
+                "count"
+              ]
+            },
+            "description": "Counts companies using the same filters, semantic query, and lookalike query as the search endpoint, without pagination or response expansions. Send an empty object (`{}`) to count companies without filters.\n\nThis endpoint does not consume credits. `count` is limited by the current plan; `total` is the matching search population before plan limits. Semantic and lookalike totals refer to the vector search candidate pool. Semantic queries infer company attributes as in search and report them in `interpretation`.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-companies-search-count)"
+          },
+          "response": []
+        },
+        {
+          "name": "Preview matching companies",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lookalike\": {\n    \"domains\": [\n      \"stripe.com\",\n      \"adyen.com\",\n      \"checkout.com\"\n    ]\n  },\n  \"filter\": {\n    \"country\": [\n      \"US\",\n      \"CA\"\n    ],\n    \"employees\": [\n      \"51-200\",\n      \"201-500\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/search/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "search",
+                "preview"
+              ]
+            },
+            "description": "Returns up to 25 company summaries using the same filters and ranking as search, without pagination or response expansions. Send an empty object (`{}`) to preview companies without filters.\n\nRequires a plan with company previews and does not consume credits. Lookalike previews use the same first-150 reranking as search.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-companies-search-preview)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Company / Search Export",
+      "description": "Export a company search in the background and download the results.",
+      "item": [
+        {
+          "name": "Export a company search asynchronously",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": 100,\n  \"filter\": {\n    \"country\": \"US\",\n    \"categories\": \"saas\",\n    \"employees\": [\n      \"51-200\",\n      \"201-500\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/search/export",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "search",
+                "export"
+              ]
+            },
+            "description": "Pages through a company search in the background, up to `limit` results, and stores the records for download. The query is the same as `POST /v2/companies/search`, without `pageSize` and `cursor`. Requires an API key. Each page is an ordinary search request at the normal per-record price, with the requested expansions; the last page asks only for the results still missing, and results whose record is unavailable are skipped. There is no upfront balance check: a failed page, such as a `402` once credits run out, stops the export, and the records already exported stay downloadable. `limit` cannot exceed your plan's search limit. `GET /v2/batches/{id}` reports progress with `recordCount` and `recordLimit`, and `resultsUrl` downloads the records.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-companies-search-export)"
+          },
+          "response": []
+        },
+        {
+          "name": "Download company search export results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/companies/search/export/:id/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "companies",
+                "search",
+                "export",
+                ":id",
+                "results"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "ndjson",
+                  "description": "Download format: json, ndjson, or csv. Defaults to json.",
+                  "disabled": true
+                },
+                {
+                  "key": "sig",
+                  "value": "",
+                  "description": "The signature from a download URL in a status response. Not needed with the batch owner's credentials.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{batchId}}"
+                }
+              ]
+            },
+            "description": "Streams the companies of every settled page, in search result order. Choose the format with `format`. JSON returns one document whose `results` array holds the records; NDJSON returns one record per line. Each record has its zero-based `index`, the V2 company in `company`, and the ranking `score` for lookalike searches. CSV has one row per company with the columns `index` and `score`, followed by the company columns. Failed pages add no records; see the batch status or raw results. Each download captures a fixed snapshot; later downloads can include newly settled pages. Requires the batch owner's credentials, or the signature from `resultsUrl` in a status response.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-companies-search-export-id-results)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "People / Search",
+      "description": "Search people by various criteria with page-based or cursor-based pagination.",
+      "item": [
+        {
+          "name": "Search people",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"filter\": {\n    \"domain\": \"stripe.com\",\n    \"seniority\": [\n      \"vp\",\n      \"c-suite\"\n    ]\n  },\n  \"pageSize\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/people/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "people",
+                "search"
+              ]
+            },
+            "description": "Search people using person filters, a natural-language query, and an optional company query.\n\n**Cost:** 2 credits per returned person, plus requested paid expansions. Empty results cost one result's base price.\n\nThe `education` expansion adds 1 credit per returned person. Repeating an expansion does not multiply its cost.\n\nThe `company` expansion includes the standard company profile in `experiences[].company` for current and past experiences. It adds 1 credit per unique company successfully expanded across this response page, even when multiple people or experiences reference it. Unavailable companies retain their summary without an expansion charge. Companies on another page or request are charged again. Separately priced company expansions are not included.\n\nCompany expansion supports at most 500 unique available companies per response page. A page exceeding this limit returns `400` before company profiles are loaded or credits are charged. Reduce `pageSize` or remove `company` from `expand` and retry.\n\nPerson filters can be combined with a company query to find people whose current companies match. The company query accepts the same filters, semantic query, and lookalike seeds as company search. Company queries that use `query`, keyword, technology, funding, workforce, `reportedEmployees`, or required-feature filters, or a semantic or lookalike query, match people at the 1,000 best-matching companies.\n\nA semantic query infers person filters and a description of the current companies. For example, `VP of sales at Series A SaaS startups in Germany` filters VP-level sales people and searches their current companies with the semantic company query `Series A SaaS startups in Germany`. Inferred person names, positions, seniorities, departments, countries, current and past companies, schools, and recent company or position start dates filter results. Person locations are inferred at country level, so a city filters its country; use the `state` and `city` filters to narrow further. A country is not inferred when the request includes a state or city. Current company names and confidently equivalent aliases are OR alternatives in a company text query, matching names, keywords, and domain prefixes before finding current employees. Past company names resolve to domains. Request filters that include values take precedence over inferred values of the same kind, and request exclusions apply together with inferred values. A request `company.semantic` or `company.lookalike` query replaces the inferred company description. When the request includes specific current companies by id, domain, or LinkedIn handle in `filter`, or by id, domain, or query inclusions in `company.filter`, current companies are not inferred. A semantic query from which no filters can be inferred is rejected. The response `interpretation` reports what was inferred.\n\nTop-level company, seniority, department, position, and start date filters match current experiences. Use `filter.pastExperience` to find people by previous employment. Its inclusion rules must all match the same past experience, and people who still work at an included company are excluded. A past company exclusion removes people with any matching past experience. Past seniority, department, and position filters do not support exclusions.\n\nThe `state` and `city` filters take the ids returned by the geo state and city searches, the same ids as `location.state.id` and `location.city.id` in the response. They match people whose reported location has been resolved to that state or city; people whose location is not resolved yet match neither filter.\n\nSend an empty object (`{}`) to search without filters.\n\nResults use cursor pagination. Omit `cursor` for the first page and pass a cursor returned by the previous response to continue. Numbered pagination is not supported. Keep the same query when continuing a search. Cursors expire 24 hours after the first page.\n\nExperiences that matched the search filters are marked with `isMatched`.\n\nA value filter supports these input forms:\n\n- match one value: `\"TR\"`\n- match several values: `[\"TR\", \"US\"]`\n- configure advanced matching rules: `{ \"in\": [\"TR\"], \"notIn\": [\"US\"] }`\n\nA single value or array matches any provided value. Use the object form to configure inclusion and exclusion rules together. Exclusions on current-experience fields (company, seniority, department, and position) remove a person when any of their current experiences matches.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-people-search)"
+          },
+          "response": []
+        },
+        {
+          "name": "Count matching people",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"filter\": {\n    \"seniority\": \"director\",\n    \"department\": \"marketing\",\n    \"country\": \"GB\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/people/search/count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "people",
+                "search",
+                "count"
+              ]
+            },
+            "description": "Counts people using the same person filters, semantic query, and company query as the search endpoint, without pagination or response expansions. Send an empty object (`{}`) to count people without filters.\n\nThis endpoint does not consume credits. `count` is limited by the current plan; `total` is the matching population before plan limits. Semantic queries infer filters as in search and report them in `interpretation`.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-people-search-count)"
+          },
+          "response": []
+        },
+        {
+          "name": "Preview matching people",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"filter\": {\n    \"seniority\": \"director\",\n    \"department\": \"marketing\",\n    \"country\": \"GB\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/people/search/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "people",
+                "search",
+                "preview"
+              ]
+            },
+            "description": "Returns up to 10 person summaries using the same filters and ranking as search, without pagination or response expansions. Send an empty object (`{}`) to preview people without filters.\n\nRequires a plan with people previews and does not consume credits.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-people-search-preview)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "People / Search Export",
+      "description": "Export a people search in the background and download the results.",
+      "item": [
+        {
+          "name": "Export a people search asynchronously",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": 100,\n  \"filter\": {\n    \"domain\": \"stripe.com\",\n    \"seniority\": [\n      \"vp\",\n      \"c-suite\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/people/search/export",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "people",
+                "search",
+                "export"
+              ]
+            },
+            "description": "Pages through a people search in the background, up to `limit` results, and stores the records for download. The query is the same as `POST /v2/people/search`, without `pageSize` and `cursor`. Requires an API key. Each page is an ordinary search request at the normal per-record price, with the requested expansions; the last page asks only for the results still missing, and results whose record is unavailable are skipped. There is no upfront balance check: a failed page, such as a `402` once credits run out, stops the export, and the records already exported stay downloadable. `limit` cannot exceed your plan's search limit. `GET /v2/batches/{id}` reports progress with `recordCount` and `recordLimit`, and `resultsUrl` downloads the records. Exports that expand `company` request 25 people per page, since a page can expand at most 500 unique companies.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-people-search-export)"
+          },
+          "response": []
+        },
+        {
+          "name": "Download people search export results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/people/search/export/:id/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "people",
+                "search",
+                "export",
+                ":id",
+                "results"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "ndjson",
+                  "description": "Download format: json, ndjson, or csv. Defaults to json.",
+                  "disabled": true
+                },
+                {
+                  "key": "sig",
+                  "value": "",
+                  "description": "The signature from a download URL in a status response. Not needed with the batch owner's credentials.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{batchId}}"
+                }
+              ]
+            },
+            "description": "Streams the people of every settled page, in search result order. Choose the format with `format`. JSON returns one document whose `results` array holds the records; NDJSON returns one record per line. Each record has its zero-based `index` and the V2 person in `person`. CSV has one row per person with the columns `index`, `id`, `name`, `first_name`, `last_name`, `position`, `seniority`, `department`, `linkedin_url`, `country`, `address`, `current_company_name` and `current_company_domain`. Failed pages add no records; see the batch status or raw results. Each download captures a fixed snapshot; later downloads can include newly settled pages. Requires the batch owner's credentials, or the signature from `resultsUrl` in a status response.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-people-search-export-id-results)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "People / Enrichment",
+      "description": "Resolve work email addresses for individual people in realtime or background jobs.",
+      "item": [
+        {
+          "name": "Get a person by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/people/:personId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "people",
+                ":personId"
+              ],
+              "query": [
+                {
+                  "key": "expand",
+                  "value": "company",
+                  "description": "Additional person data to include, charged on top of the base cost. Repeating an expansion does not multiply its cost:\n\n- `education`: 1 credit per returned person.\n- `company`: 1 credit per unique company successfully expanded across the returned current and past experiences. Includes the standard company profile; separately priced company expansions are not included. Unavailable companies retain their summary without an expansion charge. Search charges each company once per response page. Limited to 500 unique available companies per request; exceeding the limit returns `400` without charging credits. Reduce `pageSize` for searches or remove `company` from `expand`.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "personId",
+                  "value": "{{personId}}",
+                  "description": "The CompanyEnrich ID of the person to retrieve"
+                }
+              ]
+            },
+            "description": "**Cost:** 2 credits per person returned, plus requested paid expansions.\n\nThe `education` expansion adds 1 credit per returned person. Repeating an expansion does not multiply its cost.\n\nThe `company` expansion includes the standard company profile in `experiences[].company` for current and past experiences. It adds 1 credit per unique company successfully expanded. Unavailable companies retain their summary without an expansion charge. Separately priced company expansions are not included.\n\nCompany expansion is limited to 500 unique available companies per request. Exceeding the limit returns `400` without charging credits; remove `company` from `expand` to retrieve the person without company profiles.\n\nRetrieves stored person data using its CompanyEnrich ID. You can obtain this ID from search or enrichment results.\n\nReturns `404` without charging credits when the person cannot be found.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-people-personid)"
+          },
+          "response": []
+        },
+        {
+          "name": "Enrich a person by email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane.doe@acme-analytics.example\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/people/enrich",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "people",
+                "enrich"
+              ]
+            },
+            "description": "**Cost:** 5 credits when a person is returned, plus requested paid expansions.\n\nThe `education` expansion adds 1 credit per returned person. Repeating an expansion does not multiply its cost.\n\nThe `company` expansion includes the standard company profile in `experiences[].company` for current and past experiences. It adds 1 credit per unique company successfully expanded. Unavailable companies retain their summary without an expansion charge. Separately priced company expansions are not included.\n\nCompany expansion is limited to 500 unique available companies per request. Exceeding the limit returns `400` without charging credits; remove `company` from `expand` to retrieve the person without company profiles.\n\nResolves the company from the email domain, then matches the person using common email address patterns such as `first.last` or `flast`. Returns the best match, with the experience at the email's company marked as `isMatched`.\n\nReturns `404` without charging credits when no person matches the email address.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-people-enrich)"
+          },
+          "response": []
+        },
+        {
+          "name": "Find a person's work email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/people/:personId/email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "people",
+                ":personId",
+                "email"
+              ],
+              "query": [
+                {
+                  "key": "domain",
+                  "value": "stripe.com",
+                  "description": "The company domain to resolve the email address on. When omitted, the domains of the person's current companies are tried in seniority order.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "personId",
+                  "value": "{{personId}}",
+                  "description": "The CompanyEnrich ID of the person"
+                }
+              ]
+            },
+            "description": "**Cost:** 10 credits when a work email is found that your account has not accessed before. Other outcomes, and repeated lookups of an email you already accessed, do not consume credits.\n\nResolves the work email address of a person on a company domain.\n\nWhen `domain` is omitted, the domains of the person's current companies are tried in seniority order. When `domain` is provided, it must belong to one of the person's companies.\n\nThe response has a `status` of `found`, `not-found`, `unavailable`, or `pending`. `email` is included only when `status` is `found`. A `pending` lookup is still running; retry the request later to get its outcome.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-people-personid-email)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Batches",
+      "description": "Endpoints for listing, monitoring, cancelling, and downloading the batches created by bulk enrichments and search exports.",
+      "item": [
+        {
+          "name": "List batches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/batches?pageSize=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "batches"
+              ],
+              "query": [
+                {
+                  "key": "kind",
+                  "value": "company-enrichment",
+                  "description": "Only return batches of this kind, such as `company-enrichment`.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The `nextCursor` from the previous page. Omit for the newest batches.",
+                  "disabled": true
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10",
+                  "description": "The maximum number of batches to return. Defaults to 20."
+                }
+              ]
+            },
+            "description": "Returns your batches, newest first, with the same status and progress as `GET /v2/batches/{id}`. To fetch the next page, pass `nextCursor` as `cursor` with the same `kind`.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-batches)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get batch status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/batches/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "batches",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{batchId}}"
+                }
+              ]
+            },
+            "description": "[API reference](https://docs.companyenrich.com/api-reference/v2/get-batches-id)"
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel remaining batch requests",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/batches/:id/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "batches",
+                ":id",
+                "cancel"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{batchId}}"
+                }
+              ]
+            },
+            "description": "Stops remaining work. Already charged results remain downloadable. Cancelling an owned batch that is already terminal is harmless.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-batches-id-cancel)"
+          },
+          "response": []
+        },
+        {
+          "name": "Download raw batch results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/batches/:id/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "batches",
+                ":id",
+                "results"
+              ],
+              "query": [
+                {
+                  "key": "sig",
+                  "value": "",
+                  "description": "The signature from a download URL in a status response. Not needed with the batch owner's credentials.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{batchId}}"
+                }
+              ]
+            },
+            "description": "Streams a fixed snapshot of eligible HTTP outcomes as NDJSON, one record per line, in input order. Unfinished and unsettled results are excluded. Requires the batch owner's credentials, or the signature from `rawResultsUrl` in a status response.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-batches-id-results)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Geo",
+      "description": "Endpoints for looking up geographic data including regions, countries, states, and cities.",
+      "item": [
+        {
+          "name": "Get regions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/geo/regions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "geo",
+                "regions"
+              ]
+            },
+            "description": "Returns all geographic regions and their country codes. This endpoint does not consume credits.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-geo-regions)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get country by code",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/geo/countries/:countryCode",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "geo",
+                "countries",
+                ":countryCode"
+              ],
+              "variable": [
+                {
+                  "key": "countryCode",
+                  "value": "US",
+                  "description": "The two-letter country code, case-insensitive"
+                }
+              ]
+            },
+            "description": "Retrieves a country by its two-letter code. This endpoint does not consume credits.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-geo-countries-countrycode)"
+          },
+          "response": []
+        },
+        {
+          "name": "Search countries",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"united\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/geo/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "geo",
+                "countries"
+              ]
+            },
+            "description": "Searches names using a literal, case-insensitive substring. Results use cursor pagination in stable code or ID order. Cursors expire 30 minutes after the first page; keep the same filters when continuing. This endpoint does not consume credits.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-geo-countries)"
+          },
+          "response": []
+        },
+        {
+          "name": "Search states",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"california\",\n  \"countryCodes\": [\n    \"US\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/geo/states",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "geo",
+                "states"
+              ]
+            },
+            "description": "Searches names using a literal, case-insensitive substring. Results use cursor pagination in stable code or ID order. Cursors expire 30 minutes after the first page; keep the same filters when continuing. This endpoint does not consume credits.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-geo-states)"
+          },
+          "response": []
+        },
+        {
+          "name": "Search cities",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"san francisco\",\n  \"countryCodes\": [\n    \"US\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/geo/cities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "geo",
+                "cities"
+              ]
+            },
+            "description": "Searches names using a literal, case-insensitive substring. Results use cursor pagination in stable code or ID order. Cursors expire 30 minutes after the first page; keep the same filters when continuing. This endpoint does not consume credits.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/post-geo-cities)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Industries",
+      "description": "Endpoints for listing available industry classifications used in company search filters.",
+      "item": [
+        {
+          "name": "List industries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/industries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "industries"
+              ]
+            },
+            "description": "Returns all industries and their NAICS code prefixes in `items`. Pass the string codes to the company search `filter.naicsCodes` field. No credits are deducted.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-industries)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Keywords",
+      "description": "Endpoints for looking up keywords used in company search filters.",
+      "item": [
+        {
+          "name": "Lookup keywords",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/keywords/autocomplete?query=fintech",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "keywords",
+                "autocomplete"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "fintech",
+                  "description": "The keyword prefix to look up. At most 100 characters; surrounding whitespace is ignored."
+                }
+              ]
+            },
+            "description": "Returns up to 10 keyword suggestions in `items`, ordered by popularity. An empty query returns an empty list. No credits are deducted.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-keywords-autocomplete)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Technologies",
+      "description": "Endpoints for looking up technologies used in company search filters.",
+      "item": [
+        {
+          "name": "Lookup technologies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/technologies/autocomplete?query=shopi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "technologies",
+                "autocomplete"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "shopi",
+                  "description": "The technology prefix to look up. At most 100 characters; surrounding whitespace is ignored."
+                }
+              ]
+            },
+            "description": "Returns up to 10 technology suggestions in `items`, ordered by popularity. An empty query returns an empty list. No credits are deducted.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-technologies-autocomplete)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Positions",
+      "description": "Endpoints for looking up job positions and titles.",
+      "item": [
+        {
+          "name": "Lookup positions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/positions/autocomplete?query=sales",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "positions",
+                "autocomplete"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "sales",
+                  "description": "The position or job title prefix to look up. At most 100 characters; surrounding whitespace is ignored."
+                }
+              ]
+            },
+            "description": "Returns up to 10 position or job title suggestions in `items`, ordered by popularity. An empty query returns an empty list. No credits are deducted.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-positions-autocomplete)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "description": "Endpoints for retrieving information about the authenticated user, including credit balance and account details.",
+      "item": [
+        {
+          "name": "Get current user information",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "me"
+              ]
+            },
+            "description": "**Cost:** FREE - No credits deducted\n\nReturns information about the authenticated user, including their API key, credit balance, and account capabilities.\nThis endpoint requires authentication via an API key in the Authorization header.\n\n[API reference](https://docs.companyenrich.com/api-reference/v2/get-me)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
