@@ -3,15 +3,17 @@ title: "Quickstart"
 description: "Get an API key, send your first CompanyEnrich API request, and pick the API you want to use."
 ---
 
-Three steps take you from an API key to a working request.
+You can [try a company lookup in demo mode](/docs/demo-mode) without signing up or spending credits. For the full API, follow these three steps.
 
 <Steps>
   <Step title="Get your API key">
-    Create a key at [app.companyenrich.com/access-keys](https://app.companyenrich.com/access-keys), then save it in an environment variable:
+    [Sign up or sign in](https://app.companyenrich.com) and finish onboarding if prompted. Open [API keys](https://app.companyenrich.com/access-keys) and select **Copy** next to your automatically generated key. Save it in an environment variable.
 
     ```bash
     export COMPANYENRICH_API_KEY="paste-your-key-here"
     ```
+
+    For an [AI agent](/authentication#set-up-an-ai-agent), use its secret manager or environment settings. Keep the key out of chat.
   </Step>
   <Step title="Send your first request">
     This request checks that your key works and shows your credit balance. It is free.

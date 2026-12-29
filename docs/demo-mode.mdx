@@ -1,0 +1,63 @@
+---
+title: "Demo mode"
+description: "Try V2 company enrichment, search, and counts on a sample of 1,000 companies without an account, API key, or credits."
+---
+
+Use `https://api.companyenrich.com/demo/v2` to test an integration or try a request before you sign up. **Omit the `Authorization` header**, even if you already have a key. Demo requests cost zero credits.
+
+The demo returns stored [company profiles](/docs/company-schema) from a fixed sample that includes `stripe.com`, `github.com`, and `openai.com`. You can identify demo responses by the `X-CompanyEnrich-Demo: true` header. Label results as samples when you share them.
+
+## Look up a company
+
+Fetch Stripe's profile with financial data. The response includes an `id` you can use for a second lookup with `GET /demo/v2/companies/{companyId}`.
+
+```bash
+curl -fsS -G https://api.companyenrich.com/demo/v2/companies/enrich \
+  -d 'domain=stripe.com' \
+  -d 'expand=financial'
+```
+
+A lookup returns `404` if the company is unavailable in the sample. Try one of the domains above or send an empty JSON object (`{}`) to the search endpoint to find sample companies.
+
+## Search and count companies
+
+Fetch two US companies from the sample.
+
+```bash
+curl -fsS https://api.companyenrich.com/demo/v2/companies/search \
+  -H 'Content-Type: application/json' \
+  -d '{"filter":{"country":"US"},"pageSize":2}'
+```
+
+Search returns profiles in `items`. If the response includes `nextCursor`, repeat the search with the same filters and pass that value as `cursor`. Stop when `nextCursor` is absent. Demo cursors work only in the demo.
+
+To count all matching companies in the sample, send the same filter without pagination.
+
+```bash
+curl -fsS https://api.companyenrich.com/demo/v2/companies/search/count \
+  -H 'Content-Type: application/json' \
+  -d '{"filter":{"country":"US"}}'
+```
+
+Read the number of matches from `count`. A low count or a missing company tells you nothing about coverage in the full API.
+
+## Demo limits
+
+| Setting | Limit |
+| --- | --- |
+| [Company filters](/docs/company-search-api-filters) | Structured filters only. Use up to 20 values per rule. Omit `workforceSize` and `workforceGrowth`. |
+| `filter.query` | One string of up to 64 characters. Omit `*` and `~`. |
+| Expansions for lookups and searches | `financial`, `keywords`, `technologies`, and `naicsCodes` |
+| `pageSize` | 1 to 10 companies |
+| Request body | Up to 16 KiB |
+| Requests per minute across all demo routes | 10 per IPv4 address or IPv6 /64 network, and 120 across all users |
+
+On `429 Too Many Requests`, wait the number of seconds in the `Retry-After` header before trying again.
+
+## Switch to the full API
+
+For companies outside the sample, semantic or lookalike searches, workforce data, people, or other operations, [get an API key](/authentication) and use `https://api.companyenrich.com/v2`.
+
+<Warning>
+  Never retry a demo request automatically against the authenticated API. If you're building an agent, confirm that the user wants to switch and agrees to the [credit cost](/docs/credits), including any expansions.
+</Warning>

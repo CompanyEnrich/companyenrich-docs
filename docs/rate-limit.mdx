@@ -7,6 +7,8 @@ Our API uses rate limiting to promote fair usage and keep the service stable for
 
 ## Rate limits
 
+The limits below apply to the full API. [Demo mode has separate limits](/docs/demo-mode#demo-limits) shared across its four routes.
+
 * The global API limit is **500 requests per minute per IP address**.
 * Authenticated routes also have a **per-user, per-route limit** based on your plan capabilities.
 * Supplementary lookup endpoints, such as keyword, technology, and industry lookups, use a separate per-user route-level bucket.

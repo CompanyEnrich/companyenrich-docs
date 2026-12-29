@@ -1,27 +1,41 @@
 ---
 title: "Authentication"
-description: "Authenticate every request with your CompanyEnrich API token."
+description: "Sign up, get your first API key, and verify it for free. Includes setup instructions for AI agents and hosted MCP."
 ---
 
-Get your API token from the [CompanyEnrich dashboard](https://app.companyenrich.com), then send it in the `Authorization` header:
+The full V2 and V1 APIs use Bearer authentication at `https://api.companyenrich.com`. To try company lookups and searches without an account, use [demo mode](/docs/demo-mode) and omit the `Authorization` header.
+
+## Get your API key
+
+1. [Sign up or sign in to CompanyEnrich](https://app.companyenrich.com) and finish onboarding if prompted. New accounts get a one-time grant of **500 free API credits**. No promo code is needed.
+2. Open [API keys](https://app.companyenrich.com/access-keys) and select **Copy**. CompanyEnrich generates your first key automatically. For a separate key, select **Create API key**, enter a name, then select **Create** and **Copy**.
+3. Set `COMPANYENRICH_API_KEY` in your server environment or your agent's secret manager. Keep the key out of chat, logs, browser code, and source control.
+
+Send the key as a Bearer token in the HTTP request header.
 
 ```http
 Authorization: Bearer YOUR_API_TOKEN
 ```
 
-Both API versions use the same authentication method and base URL: `https://api.companyenrich.com`.
+## Set up an AI agent
+
+For [hosted MCP](/docs/mcp-server), connect to `https://mcp.companyenrich.com/mcp` and let the user sign in with OAuth. This requires no API key.
+
+For direct API access, check whether `COMPANYENRICH_API_KEY` is set without printing its value. If it's already set, [verify it](#verify-your-token).
+
+If the key is missing, share the [setup steps above](#get-your-api-key) with the user, including links to [sign in](https://app.companyenrich.com) and [copy the key](https://app.companyenrich.com/access-keys). Ask them to confirm when the key is configured. Never ask them to paste it into chat.
 
 ## Verify your token
 
-The current-user endpoint returns your account information, credit balance, and capabilities without consuming credits.
+Once the key is set, call [`GET /v2/me`](/api-reference/v2/get-me) to verify it for free. This example uses `jq` to print only the remaining credit balance.
 
 ```bash
-export COMPANYENRICH_API_KEY="YOUR_API_TOKEN"
-
-curl --request GET \
-  --url https://api.companyenrich.com/v2/me \
-  --header "Authorization: Bearer $COMPANYENRICH_API_KEY"
+curl -fsS https://api.companyenrich.com/v2/me \
+  -H "Authorization: Bearer $COMPANYENRICH_API_KEY" |
+  jq -e '{remainingCredits: (.credits.total - .credits.used)}'
 ```
+
+On success, report the remaining balance to the user. On `401 Unauthorized`, ask the user to check the configured key without sharing it. Before spending credits, check the [cost of the endpoint and any expansions](/docs/credits).
 
 ## Use the API playground
 
@@ -30,7 +44,5 @@ On an endpoint page, enter your API token in the **Authorization** field, withou
 <Note>
 The playground sends real API requests. Successful billable operations consume credits according to the endpoint's description.
 </Note>
-
-Keep tokens in server-side environment variables or a secret manager. Do not include them in browser code, public repositories, or shared request examples.
 
 See [credits](/docs/credits) and [rate limits](/docs/rate-limit) before sending requests at scale.

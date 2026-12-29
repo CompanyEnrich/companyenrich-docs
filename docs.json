@@ -3,6 +3,12 @@
   "theme": "mint",
   "name": "CompanyEnrich",
   "description": "Company and people intelligence for your applications, workflows, and AI agents.",
+  "markdown": {
+    "instructions": [
+      "For sample company lookups and searches, use the [free V2 demo](https://docs.companyenrich.com/docs/demo-mode.md) at `https://api.companyenrich.com/demo/v2` without `Authorization`. Label results as samples. Confirm costs with the user before switching to the full API.",
+      "For direct API access, check for `COMPANYENRICH_API_KEY` without revealing it. If missing, share the [signup and key setup steps](https://docs.companyenrich.com/authentication.md). Never ask for keys in chat. Verify the key for free with `GET /v2/me`."
+    ]
+  },
   "colors": {
     "primary": "#076CD9",
     "light": "#3B82F6",
@@ -45,6 +51,7 @@
             "pages": [
               "docs/getting-started",
               "quickstart",
+              "docs/demo-mode",
               "authentication"
             ]
           },
